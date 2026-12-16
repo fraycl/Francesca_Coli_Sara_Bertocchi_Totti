@@ -1,0 +1,44 @@
+Francesca Coli, Sara Bertocchi — Totti
+
+grid1
+Linee orizzontali che scorrono in loop verso il basso.
+
+grid2
+Linee oblique da sinistra e da destra che si allargano e formano una trama a rombi.
+
+grid2.1
+Le linee oblique si espandono una dopo l'altra fino a riempire il foglio.
+
+grid3
+Linee verticali e orizzontali che si avvicinano e si allontanano dalla croce centrale, con i colori che si invertono.
+
+grid4
+Linee di spessori diversi che si spostano e creano una griglia irregolare.
+
+font1
+Griglia di lettere che animano peso e corsivo e passano da minuscole a maiuscole.
+
+font2
+La colonna centrale di numeri si apre e si chiude, le lettere ai lati si rimpiccioliscono.
+
+font2.1
+Fasce di numeri si aprono tra le righe di lettere, che alternano peso e corsivo.
+
+font3
+Le celle crescono a turno: una lettera alla volta si ingrandisce e spinge fuori le altre.
+
+font4
+Griglia a sudoku in cui i numeri compaiono a scatti, tra dati e soluzione.
+
+device1
+Webcam: una mano sceglie quante colonne ha la griglia di lettere, l'altra il peso.
+
+device2
+Microfono e webcam: le parole dette vengono scritte, più la faccia è vicina più sono bold.
+
+device3
+Webcam: la mano sinistra cambia il peso della scritta ISIA, la destra la spaziatura.
+
+device4
+Webcam: il busto inclinato piega la lettera, le braccia aperte la rendono più bold.
+

@@ -1,0 +1,243 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+	font-family: "Unica Var";
+	src: url("unica.woff2") format("woff2");
+	font-weight: 1 1000;
+	font-style: normal;
+  }
+  
+  * {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 11px;
+	box-sizing: border-box;
+  }
+  
+  html,
+  body {
+	margin: 0;
+	height: 100%;
+	background: #dddddd;
+	color: #6d6d6d;
+	touch-action: none;
+  }
+  
+  .title {
+	font-weight: bold;
+  }
+  
+  #info {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	margin: 0;
+	line-height: 14px;
+  }
+  
+  #info p {
+	margin: 0;
+  }
+  
+  .stage {
+	min-height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+  }
+  
+  .frame {
+	position: relative;
+	height: min(60vh, calc((100vw - 80px) * 10 / 7));
+	max-height: 60vh;
+	aspect-ratio: 7 / 10;
+  }
+  
+  @media (max-width: 768px) {
+	.frame {
+	  width: min(70vw, calc(60vh * 7 / 10));
+	  max-width: 70vw;
+	  height: auto;
+	}
+  }
+  
+  #sheet {
+	width: 100%;
+	height: 100%;
+	background: #000;
+	position: relative;
+	overflow: hidden;
+  }
+  
+  /* la griglia occupa tutto il foglio ed è fatta di 3 righe */
+  .grid {
+	height: 100%;
+  }
+
+  .row {
+	display: flex;
+	height: calc(100% / 3);
+	border-bottom: 1px solid #fff;
+  }
+  
+  .row:last-child {
+	border-bottom: none;
+  }
+  
+  /* una cella: occupa lo spazio della riga, divisa in parti uguali, con la lettera al centro */
+  .cell {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+  }
+  
+  /* una linea tra una cella e quella accanto */
+  .cell + .cell {
+	border-left: 2px solid #fff;
+  }
+  
+  /* la lettera */
+  .glyph {
+	color: #fff;
+	font-size: 170px;
+	line-height: 1;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 100;
+  }
+  
+  /* animazioni variabili */
+  .weight {
+	animation: weight 1s ease-in-out infinite alternate;
+  }
+  
+  .italic {
+	animation: italic 2s ease-in-out infinite alternate;
+  }
+  
+  .width {
+	animation: width 3s ease-in-out infinite alternate;
+  }
+
+  .g1 { animation-name: caseG1; animation-duration: 6s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+  .g2 { animation-name: caseG2; animation-duration: 6s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+  .g3 { animation-name: caseG3; animation-duration: 6s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+  .g4 { animation-name: caseG4; animation-duration: 6s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+  .g5 { animation-name: caseG5; animation-duration: 6s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+  .g6 { animation-name: caseG6; animation-duration: 6s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+  
+  .italic.g1 { animation-name: italic, caseG1; animation-duration: 2s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .italic.g2 { animation-name: italic, caseG2; animation-duration: 2s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .italic.g3 { animation-name: italic, caseG3; animation-duration: 2s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .italic.g4 { animation-name: italic, caseG4; animation-duration: 2s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .italic.g5 { animation-name: italic, caseG5; animation-duration: 2s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .italic.g6 { animation-name: italic, caseG6; animation-duration: 2s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  
+  .weight.g1 { animation-name: weight, caseG1; animation-duration: 1s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .weight.g2 { animation-name: weight, caseG2; animation-duration: 1s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .weight.g3 { animation-name: weight, caseG3; animation-duration: 1s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .weight.g4 { animation-name: weight, caseG4; animation-duration: 1s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .weight.g5 { animation-name: weight, caseG5; animation-duration: 1s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  .weight.g6 { animation-name: weight, caseG6; animation-duration: 1s, 6s; animation-timing-function: ease-in-out, steps(1, end); animation-direction: alternate, normal; }
+  
+  /* keyframes del font variabile */
+  @keyframes weight {
+	from {
+	  font-variation-settings: "wght" 200, "ital" 0;
+	}
+	to {
+	  font-variation-settings: "wght" 900, "ital" 1;
+	}
+  }
+  
+  @keyframes italic {
+	from {
+	  font-variation-settings: "wght" 100, "ital" 1;
+	}
+	to {
+	  font-variation-settings: "wght" 900, "ital" 0;
+	}
+  }
+  
+  @keyframes width {
+	from {
+	  font-variation-settings: "wght" 100, "wdth" 62;
+	}
+	to {
+	  font-variation-settings: "wght" 900, "wdth" 100;
+	}
+  }
+
+  @keyframes caseG1 {
+	0% { text-transform: lowercase; }
+	50% { text-transform: uppercase; }
+	100% { text-transform: lowercase; }
+  }
+  
+  @keyframes caseG2 {
+	0%, 8.3% { text-transform: uppercase; }
+	8.4%, 58.3% { text-transform: lowercase; }
+	58.4%, 100% { text-transform: uppercase; }
+  }
+  
+  @keyframes caseG3 {
+	0%, 16.6% { text-transform: uppercase; }
+	16.7%, 66.6% { text-transform: lowercase; }
+	66.7%, 100% { text-transform: uppercase; }
+  }
+  
+  @keyframes caseG4 {
+	0%, 25% { text-transform: uppercase; }
+	25.1%, 75% { text-transform: lowercase; }
+	75.1%, 100% { text-transform: uppercase; }
+  }
+  
+  @keyframes caseG5 {
+	0%, 33.3% { text-transform: uppercase; }
+	33.4%, 83.3% { text-transform: lowercase; }
+	83.4%, 100% { text-transform: uppercase; }
+  }
+  
+  @keyframes caseG6 {
+	0%, 41.6% { text-transform: uppercase; }
+	41.7%, 91.6% { text-transform: lowercase; }
+	91.7%, 100% { text-transform: uppercase; }
+  }
+  
+  /* gli angoli del foglio */
+  .crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+  }
+  
+  .tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+  }
+  
+  .tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+  }
+  
+  .bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+  }
+  
+  .br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+  }

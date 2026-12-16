@@ -1,0 +1,207 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+
+}
+
+/* gli angoli del foglio */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.vertical-lines,
+.horizontal-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.v-line {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-color: #000000;
+  transform: translateX(-50%);
+ 
+}
+
+.vertical-lines-1 { left: 15%; width: 12px; }
+.vertical-lines-2 { left: 20%; width: 4px; }
+.vertical-lines-3 { left: 45%; width: 20px; }
+.vertical-lines-4 { left: 50%; width: 4px; }
+.vertical-lines-5 { left: 55%; width: 12px; }
+.vertical-lines-6 { left: 80%; width: 12px; }
+.vertical-lines-7 { left: 85%; width: 12px; }
+
+.h-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-color: #000000;
+  transform: translateY(-50%);
+  
+}
+
+.horizontal-lines-1 { top: 15%; height: 12px; }
+.horizontal-lines-2 { top: 45%; height: 3px; }
+.horizontal-lines-3 { top: 50%; height: 20px; }
+.horizontal-lines-4 { top: 55%; height: 4px; }
+.horizontal-lines-5 { top: 85%; height: 4px; }
+
+/* Spostamento orizzontale in loop linee verticali */
+.vertical-lines-2 {
+  animation: moveHorizV2 4s ease-in-out infinite;
+}
+
+.vertical-lines-5 {
+  animation: moveHorizV5 4s ease-in-out infinite;
+}
+
+@keyframes moveHorizV2 {
+  0%, 100% {
+    transform: translateX(calc(-50% + 0px));
+  }
+  50% {
+    transform: translateX(calc(-50% + 70px));
+  }
+}
+
+@keyframes moveHorizV5 {
+  0%, 100% {
+    transform: translateX(calc(-50% + 0px));
+  }
+  50% {
+    transform: translateX(calc(-50% - 70px));
+  }
+}
+
+/* Spostamento verticale in loop linee orizzontali */
+.horizontal-lines-1 {
+  animation: moveVertH1 4s ease-in-out infinite;
+}
+
+.horizontal-lines-3 {
+  animation: moveVertH3 4s ease-in-out infinite;
+}
+
+.horizontal-lines-5 {
+  animation: moveVertH5 4s ease-in-out infinite;
+}
+
+@keyframes moveVertH1 {
+  0%, 100% {
+    transform: translateY(calc(-50% + 0px));
+  }
+  50% {
+    transform: translateY(calc(-50% + 70px));
+  }
+}
+
+@keyframes moveVertH3 {
+  0%, 100% {
+    transform: translateY(calc(-50% + 0px));
+  }
+  50% {
+    transform: translateY(calc(-50% - 70px));
+  }
+}
+
+@keyframes moveVertH5 {
+  0%, 100% {
+    transform: translateY(calc(-50% + 0px));
+  }
+  50% {
+    transform: translateY(calc(-50% - 70px));
+  }
+}

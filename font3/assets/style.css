@@ -1,0 +1,186 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+} 
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid {
+	height: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 1fr 1fr 1fr;
+	column-gap: 1px;
+	row-gap: 1px;
+	background: #000;
+	animation: turno 14s ease-in-out infinite;
+}
+
+.cell {
+	background: white;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	container-type: size;
+}
+
+@keyframes turno {
+	0%, 17%, 33%, 50%, 67%, 83%, 100% {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 1fr 1fr 1fr;
+	}
+	8% {grid-template-columns: 10fr 1fr; grid-template-rows: 10fr 1fr 1fr; }
+	25% {grid-template-columns: 1fr 10fr; grid-template-rows: 10fr 1fr 1fr; }
+	42% {grid-template-columns: 1fr 10fr; grid-template-rows: 1fr 10fr 1fr; }
+	58% {grid-template-columns: 1fr 10fr; grid-template-rows: 1fr 1fr 10fr; }
+	75% {grid-template-columns: 10fr 1fr; grid-template-rows: 1fr 1fr 10fr; }
+	92% {grid-template-columns: 10fr 1fr; grid-template-rows: 1fr 10fr 1fr; }
+}
+/* la lettera */
+.glyph {
+	color: #000;
+	font-size: min(60cqh, 60cqw);
+	line-height: 100%; 
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 100;
+}
+
+.glyph :deep(*) {
+	font-size: 100%;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 100;
+}
+
+/* due animazioni: la lettera sceglie quale usare con la classe .weight o .italic.
+	durata, andamento, ripetizione infinita, avanti e indietro */
+.weight {
+	animation: weight 1s ease-in-out infinite alternate;
+}
+
+.italic {
+	animation: italic 2s ease-in-out infinite alternate;
+}
+
+.italic-bold {
+	animation: italicBold 1s ease-in-out infinite alternate;
+}
+
+@keyframes italicBold {
+	from { font-variation-settings: "wght" 100, "ital" 0; }
+	to { font-variation-settings: "wght" 900, "ital" 1; }
+}
+
+/* da sottile (100) a grassetto (100), poi torna indietro da sola */
+@keyframes weight {
+	from { font-variation-settings: "wght" 200, "ital" 0; }
+	to { font-variation-settings: "wght" 900, "ital" 0; }
+}
+
+@keyframes italic {
+	from { font-variation-settings: "wght" 100, "ital" 1; }
+	to { font-variation-settings: "wght" 100, "ital" 0; }
+}
+
+/* gli angoli del foglio */
+
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}

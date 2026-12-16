@@ -1,0 +1,277 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  animation: invertSheet 4s steps(1, end) infinite;
+}
+
+/* gli angoli del foglio */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.vertical-lines,
+.horizontal-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* --- LINEE VERTICALI --- */
+.v-line {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-color: #000000;
+  transform: translateX(-50%);
+}
+
+.vertical-lines-1 {
+  left: 15%;
+  width: 12px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveLeftOuter 6s ease-in-out infinite;
+}
+
+.vertical-lines-2 {
+  left: 35%;
+  width: 4px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveLeftInner 6s ease-in-out infinite;
+}
+
+/* Croce centrale verticale (ferma) */
+.vertical-lines-3 {
+  left: 50%;
+  width: 20px;
+  animation: invertLines 4s steps(1, end) infinite;
+}
+
+.vertical-lines-4 {
+  left: 65%;
+  width: 4px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveRightInner 6s ease-in-out infinite;
+}
+
+.vertical-lines-5 {
+  left: 85%;
+  width: 12px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveRightOuter 6s ease-in-out infinite;
+}
+
+/* --- LINEE ORIZZONTALI --- */
+.h-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-color: #000000;
+  transform: translateY(-50%);
+}
+
+.horizontal-lines-1 {
+  top: 15%;
+  height: 12px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveTopOuter 6s ease-in-out infinite;
+}
+
+.horizontal-lines-2 {
+  top: 35%;
+  height: 3px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveTopInner 6s ease-in-out infinite;
+}
+
+/* Croce centrale orizzontale (ferma) */
+.horizontal-lines-3 {
+  top: 50%;
+  height: 20px;
+  animation: invertLines 4s steps(1, end) infinite;
+}
+
+.horizontal-lines-4 {
+  top: 65%;
+  height: 4px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveBottomInner 6s ease-in-out infinite;
+}
+
+.horizontal-lines-5 {
+  top: 85%;
+  height: 12px;
+  animation:
+    invertLines 4s steps(1, end) infinite,
+    moveBottomOuter 6s ease-in-out infinite;
+}
+
+/* --- KEYFRAMES INVERT COLOR --- */
+@keyframes invertSheet {
+  0%, 49.9% {
+    background-color: #ffffff;
+  }
+  50%, 99.9% {
+    background-color: #000000;
+  }
+}
+
+@keyframes invertLines {
+  0%, 49.9% {
+    background-color: #000000;
+  }
+  50%, 99.9% {
+    background-color: #ffffff;
+  }
+}
+
+/* --- KEYFRAMES MOVIMENTO VERTICALE (ORIZZONTALI) --- */
+/* Parte superiore (15% e 35% -> distanza costante 20%) */
+@keyframes moveTopOuter {
+  0%, 100% { top: 15%; }
+  25%      { top: 24%; } /* Si avvicina al centro */
+  75%      { top: 4%; }  /* Sfiora il bordo superiore */
+}
+
+@keyframes moveTopInner {
+  0%, 100% { top: 35%; }
+  25%      { top: 44%; } /* Sfiora la croce centrale */
+  75%      { top: 24%; } /* Si allontana verso l'alto */
+}
+
+/* Parte inferiore (65% e 85% -> distanza costante 20%) */
+@keyframes moveBottomInner {
+  0%, 100% { top: 65%; }
+  25%      { top: 56%; } /* Sfiora la croce centrale */
+  75%      { top: 76%; } /* Si allontana verso il basso */
+}
+
+@keyframes moveBottomOuter {
+  0%, 100% { top: 85%; }
+  25%      { top: 76%; } /* Si avvicina al centro */
+  75%      { top: 96%; } /* Sfiora il bordo inferiore */
+}
+
+/* --- KEYFRAMES MOVIMENTO ORIZZONTALE (VERTICALI) --- */
+/* Parte sinistra (15% e 35% -> distanza costante 20%) */
+@keyframes moveLeftOuter {
+  0%, 100% { left: 15%; }
+  25%      { left: 24%; } /* Si avvicina al centro */
+  75%      { left: 4%; }  /* Sfiora il bordo sinistro */
+}
+
+@keyframes moveLeftInner {
+  0%, 100% { left: 35%; }
+  25%      { left: 44%; } /* Sfiora la croce centrale */
+  75%      { left: 24%; } /* Si allontana verso sinistra */
+}
+
+/* Parte destra (65% e 85% -> distanza costante 20%) */
+@keyframes moveRightInner {
+  0%, 100% { left: 65%; }
+  25%      { left: 56%; } /* Sfiora la croce centrale */
+  75%      { left: 76%; } /* Si allontana verso destra */
+}
+
+@keyframes moveRightOuter {
+  0%, 100% { left: 85%; }
+  25%      { left: 76%; } /* Si avvicina al centro */
+  75%      { left: 96%; } /* Sfiora il bordo destro */
+}

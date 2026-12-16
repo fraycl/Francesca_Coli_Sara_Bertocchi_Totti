@@ -1,0 +1,172 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+	font-family: "Unica Var";
+	src: url("unica.woff2") format("woff2");
+	font-weight: 1 1000;
+	font-style: normal;
+  }
+  
+  * {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 11px;
+	box-sizing: border-box;
+  }
+  
+  html,
+  body {
+	margin: 0;
+	height: 100%;
+	background: #dddddd;
+	color: #6d6d6d;
+	touch-action: none;
+  }
+  
+  .title {
+	font-weight: bold;
+  }
+  
+  #info {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	margin: 0;
+	line-height: 14px;
+  }
+  
+  #info p {
+	margin: 0;
+  }
+  
+  .stage {
+	min-height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+  }
+  
+  .frame {
+	position: relative;
+	height: min(60vh, calc((100vw - 80px) * 10 / 7));
+	max-height: 60vh;
+	aspect-ratio: 7 / 10;
+  }
+  
+  @media (max-width: 768px) {
+	.frame {
+	  width: min(70vw, calc(60vh * 7 / 10));
+	  max-width: 70vw;
+	  height: auto;
+	}
+  }
+
+  #sheet {
+	width: 100%;
+	height: 100%;
+	background-color: #fff;
+	position: relative;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	grid-template-rows: repeat(9, 1fr);
+	animation: sheet-loop 3s steps(1) infinite;
+  }
+  
+  /* linee interne */
+  #sheet::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+	  linear-gradient(to right, transparent calc(50% - 1.5px), #000 calc(50% - 1.5px), #000 calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+	  linear-gradient(to bottom,
+		transparent calc(33.333% - 1.5px), #000 calc(33.333% - 1.5px), #000 calc(33.333% + 1.5px), transparent calc(33.333% + 1.5px),
+		transparent calc(66.666% - 1.5px), #000 calc(66.666% - 1.5px), #000 calc(66.666% + 1.5px), transparent calc(66.666% + 1.5px)),
+	  linear-gradient(to right, #000 1px, transparent 1px),
+	  linear-gradient(to bottom, #000 1px, transparent 1px);
+	background-size:
+	  100% 100%,
+	  100% 100%,
+	  calc(100% / 6) calc(100% / 9),
+	  calc(100% / 6) calc(100% / 9);
+	background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+	animation: lines-loop 3s steps(1) infinite;
+  }
+  
+  /* Posizionamento dei numeri */
+  #sheet div {
+	grid-row: var(--r);
+	grid-column: var(--c);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #000;
+	font-size: 16px;
+	animation: given-loop 3s steps(1) infinite;
+  }
+  
+  #sheet div.sol {
+	color: #fff;
+	visibility: hidden;
+	animation: sol-loop 3s steps(1) infinite;
+  }
+  
+  @keyframes sheet-loop {
+	0%, 49.9% { background-color: #fff; }
+	50%, 100% { background-color: #000; }
+  }
+  
+  @keyframes lines-loop {
+	0%, 49.9% { filter: none; }
+	50%, 100% { filter: invert(1); }
+  }
+  
+  @keyframes given-loop {
+	0%, 49.9% { visibility: visible; }
+	50%, 100% { visibility: hidden; }
+  }
+  
+  @keyframes sol-loop {
+	0%, 49.9% { visibility: hidden; }
+	50%, 100% { visibility: visible; }
+  }
+  
+  /* Angoli del foglio */
+  .crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+  }
+  
+  .tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+  }
+  
+  .tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+  }
+  
+  .bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+  }
+  
+  .br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+  }
